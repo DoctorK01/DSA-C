@@ -1,0 +1,38 @@
+#include <stdio.h>
+
+// Linear Search using Iterative approach
+int main() {
+    int n;
+    printf("Enter size of array: ");
+    scanf("%d", &n);
+
+    // handle the case of an empty array
+    if (n <= 0) {
+        printf("Array size must be positive.\n");
+        return 1;
+    }
+
+    int arr[n];
+    printf("Enter %d array elements:\n", n);
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    int tar, found = 0;
+    printf("Enter target element: ");
+    scanf("%d", &tar);
+
+    for (int i = 0; i < n; i++) {
+        if (tar == arr[i]) {
+            printf("Element %d found at index %d\n", arr[i], i);
+            found = 1;
+            break;   
+        }
+    }
+
+    if (!found) {
+        printf("Element %d not found in array.\n", tar);
+    }
+
+    return 0;
+}
